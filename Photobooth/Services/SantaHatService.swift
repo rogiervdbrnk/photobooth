@@ -86,8 +86,8 @@ final class SantaHatService {
         guard width > 0, height > 0 else { return }
 
         // Ruim bemeten: de muts moet duidelijk groter zijn dan het gezicht.
-        let hatWidth = width * 1.5
-        let hatHeight = height * 1.15
+        let hatWidth = width * 1.4
+        let hatHeight = height * 1.08
 
         context.saveGState()
         defer { context.restoreGState() }
