@@ -28,6 +28,8 @@ targets:
     info:
       path: Photobooth/Info.plist
       properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         NSCameraUsageDescription: "Photostrip heeft toegang tot je camera nodig om foto's te maken."
         NSPhotoLibraryAddUsageDescription: "Photostrip slaat je fotostrip automatisch op in je fotobibliotheek."
         NSPhotoLibraryUsageDescription: "Photostrip heeft toegang tot je fotobibliotheek nodig om foto's op te slaan."
@@ -47,10 +49,11 @@ targets:
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         INFOPLIST_FILE: Photobooth/Info.plist
         CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: FXJX9G3833
         SWIFT_EMIT_LOC_STRINGS: YES
         GENERATE_INFOPLIST_FILE: NO
-        CURRENT_PROJECT_VERSION: 1
-        MARKETING_VERSION: 1.0
+        CURRENT_PROJECT_VERSION: 4
+        MARKETING_VERSION: 1.4
     dependencies:
       - sdk: AVFoundation.framework
       - sdk: Photos.framework

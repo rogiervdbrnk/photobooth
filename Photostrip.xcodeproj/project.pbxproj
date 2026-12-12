@@ -335,6 +335,7 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					200D99CAB8DD2177957AB3BE = {
+						DevelopmentTeam = FXJX9G3833;
 						ProvisioningStyle = Automatic;
 					};
 				};
@@ -578,7 +579,8 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = FXJX9G3833;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Photobooth/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -586,7 +588,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = nl.rogier.photobooth;
 				PRODUCT_NAME = Photostrip;
 				SDKROOT = iphoneos;
@@ -621,7 +623,8 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 4;
+				DEVELOPMENT_TEAM = FXJX9G3833;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Photobooth/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -629,7 +632,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = nl.rogier.photobooth;
 				PRODUCT_NAME = Photostrip;
 				SDKROOT = iphoneos;
