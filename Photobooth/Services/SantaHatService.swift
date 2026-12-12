@@ -85,48 +85,51 @@ final class SantaHatService {
         let height = faceRect.height
         guard width > 0, height > 0 else { return }
 
-        let hatWidth = width * 1.15
-        let hatHeight = height * 0.9
+        // Ruim bemeten: de muts moet duidelijk groter zijn dan het gezicht.
+        let hatWidth = width * 1.5
+        let hatHeight = height * 1.15
 
         context.saveGState()
         defer { context.restoreGState() }
 
-        // Draai om het voorhoofd, net boven het gezicht
-        context.translateBy(x: faceRect.midX, y: faceRect.minY + height * 0.02)
+        // Iets boven de bovenkant van het gezicht, zodat de rand op het
+        // haar rust in plaats van over het voorhoofd te vallen.
+        context.translateBy(x: faceRect.midX, y: faceRect.minY - height * 0.05)
         context.rotate(by: roll)
 
         // Witte bontrand
+        let brimHeight = height * 0.2
         let brimRect = CGRect(
             x: -hatWidth / 2,
-            y: -height * 0.06,
+            y: -brimHeight * 0.7,
             width: hatWidth,
-            height: height * 0.16
+            height: brimHeight
         )
         let brim = UIBezierPath(
             roundedRect: brimRect,
-            cornerRadius: brimRect.height / 2
+            cornerRadius: brimHeight / 2
         )
         UIColor.white.setFill()
         brim.fill()
 
-        // Rode muts
+        // Rode muts, met een naar rechts vallende punt
         let cone = UIBezierPath()
-        cone.move(to: CGPoint(x: -hatWidth * 0.46, y: brimRect.midY))
+        cone.move(to: CGPoint(x: -hatWidth * 0.46, y: brimRect.minY + brimHeight * 0.4))
         cone.addQuadCurve(
-            to: CGPoint(x: hatWidth * 0.18, y: -hatHeight * 0.82),
-            controlPoint: CGPoint(x: -hatWidth * 0.22, y: -hatHeight * 0.60)
+            to: CGPoint(x: hatWidth * 0.20, y: -hatHeight),
+            controlPoint: CGPoint(x: -hatWidth * 0.30, y: -hatHeight * 0.62)
         )
         cone.addQuadCurve(
-            to: CGPoint(x: hatWidth * 0.46, y: brimRect.midY),
-            controlPoint: CGPoint(x: hatWidth * 0.30, y: -hatHeight * 0.32)
+            to: CGPoint(x: hatWidth * 0.46, y: brimRect.minY + brimHeight * 0.4),
+            controlPoint: CGPoint(x: hatWidth * 0.38, y: -hatHeight * 0.35)
         )
         cone.close()
         UIColor(red: 0.78, green: 0.07, blue: 0.18, alpha: 1).setFill()
         cone.fill()
 
         // Witte pompon aan de punt
-        let pomponRadius = hatWidth * 0.15
-        let pomponCenter = CGPoint(x: hatWidth * 0.18, y: -hatHeight * 0.82)
+        let pomponRadius = hatWidth * 0.16
+        let pomponCenter = CGPoint(x: hatWidth * 0.20, y: -hatHeight)
         let pompon = UIBezierPath(
             arcCenter: pomponCenter,
             radius: pomponRadius,

@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 63;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -98,7 +98,7 @@
 		A0A340019B55416B1C8DEF46 /* PhotoBackgroundService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoBackgroundService.swift; sourceTree = "<group>"; };
 		A1347057F4451C1D404660FA /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		A52D7EEDFCB8734FD23E7A2D /* ThreeShotTemplateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThreeShotTemplateView.swift; sourceTree = "<group>"; };
-		A55DDC35E55F8D4410976C98 /* Photostrip.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Photostrip.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A55DDC35E55F8D4410976C98 /* Photobooth.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Photobooth.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A89DA637D8CFF6F2E59118DD /* PhotoFilterService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoFilterService.swift; sourceTree = "<group>"; };
 		B1DDEEFDFFA05EAE092BCB3A /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		B43A1ED4D91F0B5B573655ED /* ShotConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShotConfiguration.swift; sourceTree = "<group>"; };
@@ -228,7 +228,7 @@
 		7AA115AAE01778210AC53D4F /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A55DDC35E55F8D4410976C98 /* Photostrip.app */,
+				A55DDC35E55F8D4410976C98 /* Photobooth.app */,
 				91790A9D9B8A09BF58B1FE3F /* PhotoboothTests.xctest */,
 			);
 			name = Products;
@@ -304,7 +304,7 @@
 			packageProductDependencies = (
 			);
 			productName = Photobooth;
-			productReference = A55DDC35E55F8D4410976C98 /* Photostrip.app */;
+			productReference = A55DDC35E55F8D4410976C98 /* Photobooth.app */;
 			productType = "com.apple.product-type.application";
 		};
 		3C67D1977292812ABC3DA489 /* PhotoboothTests */ = {
@@ -354,6 +354,7 @@
 			);
 			mainGroup = DB143A06DEF89DBB2306FE27;
 			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -577,8 +578,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
-				DEVELOPMENT_TEAM = FXJX9G3833;
+				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Photobooth/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -586,7 +586,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = nl.rogier.photobooth;
 				PRODUCT_NAME = Photostrip;
 				SDKROOT = iphoneos;
@@ -621,8 +621,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
-				DEVELOPMENT_TEAM = FXJX9G3833;
+				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Photobooth/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -630,7 +629,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = nl.rogier.photobooth;
 				PRODUCT_NAME = Photostrip;
 				SDKROOT = iphoneos;
