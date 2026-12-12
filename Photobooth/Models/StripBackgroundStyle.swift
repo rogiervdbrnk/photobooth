@@ -3,6 +3,9 @@ import Foundation
 /// Beschrijft de visuele achtergrondstijl van de uiteindelijke fotostrip.
 enum StripBackgroundStyle: String, CaseIterable, Identifiable, Codable {
     case classicWhite
+    case winterNight
+    case christmasPine
+    case candyCane
     case pinkParty
     case goldConfetti
     case purpleStars
@@ -25,6 +28,21 @@ enum StripBackgroundStyle: String, CaseIterable, Identifiable, Codable {
             return String(localized: "strip_background.rainbowCake")
         case .orange:
             return String(localized: "strip_background.orange")
+        case .winterNight:
+            return String(localized: "strip_background.winterNight")
+        case .christmasPine:
+            return String(localized: "strip_background.christmasPine")
+        case .candyCane:
+            return String(localized: "strip_background.candyCane")
+        }
+    }
+
+    var isChristmas: Bool {
+        switch self {
+        case .winterNight, .christmasPine, .candyCane:
+            return true
+        default:
+            return false
         }
     }
 }

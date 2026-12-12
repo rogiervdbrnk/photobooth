@@ -61,6 +61,15 @@ struct PhotoSlotView: View {
         case .disco:
             RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
                 .fill(Color(hex: "#EFE8FF"))
+        case .snowflakes:
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .fill(Color(hex: "#E8F4FF"))
+        case .santa:
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .fill(Color(hex: "#B3123A"))
+        case .christmasTree:
+            RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                .fill(Color(hex: "#0F3D2E"))
         }
     }
 
@@ -77,6 +86,12 @@ struct PhotoSlotView: View {
             StarGlamOverlay()
         case .disco:
             DiscoTapeOverlay()
+        case .snowflakes:
+            SnowflakeCornerOverlay()
+        case .santa:
+            SantaCornerOverlay()
+        case .christmasTree:
+            ChristmasTreeCornerOverlay()
         }
     }
 
@@ -92,6 +107,12 @@ struct PhotoSlotView: View {
             return 12
         case .disco:
             return 14
+        case .snowflakes:
+            return 12
+        case .santa:
+            return 14
+        case .christmasTree:
+            return 12
         }
     }
 

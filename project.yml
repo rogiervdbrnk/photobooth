@@ -67,3 +67,24 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: nl.rogier.photobooth.tests
         SWIFT_VERSION: "5.9"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Photostrip.app/Photostrip"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Photobooth:
+    build:
+      targets:
+        Photobooth: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - PhotoboothTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

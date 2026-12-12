@@ -28,6 +28,14 @@ struct ResultView: View {
                                 .resizable()
                                 .scaledToFit()
                                 .shadow(color: .black.opacity(0.3), radius: 12, y: 6)
+                                .overlay {
+                                    // Alleen in de preview — de export gebruikt
+                                    // de statische renderedImage zonder sneeuw.
+                                    if viewModel.isChristmasThemeActive {
+                                        AnimatedSnowfallOverlay()
+                                            .clipShape(RoundedRectangle(cornerRadius: 4, style: .continuous))
+                                    }
+                                }
                                 .transition(.opacity.combined(with: .scale(scale: 0.95)))
                         } else {
                             ProgressView()
@@ -197,6 +205,20 @@ struct ResultView: View {
             }
             .ignoresSafeArea(.keyboard, edges: .bottom)
 
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 8) {
+                    ForEach(ChristmasTextPreset.all) { preset in
+                        OptionChip(
+                            title: preset.text,
+                            isSelected: viewModel.editableStripText == preset.text,
+                            action: { viewModel.applyPresetText(preset.text) }
+                        )
+                    }
+                }
+                .padding(.horizontal, 1)
+            }
+            .ignoresSafeArea(.keyboard, edges: .bottom)
+
             pickerSection(title: String(localized: "result.editor.background")) {
                 ForEach(StripBackgroundStyle.allCases) { style in
                     StylePreviewCard(
@@ -216,6 +238,28 @@ struct ResultView: View {
                                     .frame(width: 46, height: 12)
                             }
                             .padding(.bottom, 8)
+                        }
+                    }
+                }
+            }
+
+            pickerSection(title: String(localized: "result.editor.photo_background")) {
+                ForEach(PhotoBackgroundStyle.allCases) { style in
+                    StylePreviewCard(
+                        title: style.displayName,
+                        isSelected: viewModel.selectedPhotoBackgroundStyle == style,
+                        action: { viewModel.selectPhotoBackgroundStyle(style) }
+                    ) {
+                        if style == .none {
+                            RoundedRectangle(cornerRadius: 8)
+                                .fill(.white.opacity(0.16))
+                                .overlay(
+                                    Image(systemName: "person.slash")
+                                        .font(.title3)
+                                        .foregroundStyle(.white.opacity(0.6))
+                                )
+                        } else {
+                            PhotoBackgroundView(style: style)
                         }
                     }
                 }
@@ -247,6 +291,14 @@ struct ResultView: View {
                         .padding(8)
                     }
                 }
+            }
+
+            pickerSection(title: String(localized: "result.editor.christmas")) {
+                OptionChip(
+                    title: String(localized: "result.editor.santa_hats"),
+                    isSelected: viewModel.isSantaHatEnabled,
+                    action: { viewModel.toggleSantaHats() }
+                )
             }
         }
         .padding(20)

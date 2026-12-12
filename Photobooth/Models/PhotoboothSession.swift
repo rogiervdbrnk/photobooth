@@ -8,6 +8,7 @@ final class PhotoboothSession {
     var stripBackgroundStyle: StripBackgroundStyle
     var photoFilter: PhotoFilterOption
     var photoFrameStyle: PhotoFrameStyle
+    var photoBackgroundStyle: PhotoBackgroundStyle
     private(set) var capturedPhotos: [UIImage] = []
 
     init(
@@ -15,13 +16,15 @@ final class PhotoboothSession {
         stripText: String,
         stripBackgroundStyle: StripBackgroundStyle = .classicWhite,
         photoFilter: PhotoFilterOption = .original,
-        photoFrameStyle: PhotoFrameStyle = .none
+        photoFrameStyle: PhotoFrameStyle = .none,
+        photoBackgroundStyle: PhotoBackgroundStyle = .none
     ) {
         self.configuration = configuration
         self.stripText = stripText
         self.stripBackgroundStyle = stripBackgroundStyle
         self.photoFilter = photoFilter
         self.photoFrameStyle = photoFrameStyle
+        self.photoBackgroundStyle = photoBackgroundStyle
     }
 
     var totalShots: Int { configuration.rawValue }

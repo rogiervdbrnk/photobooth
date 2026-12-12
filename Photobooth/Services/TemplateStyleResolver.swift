@@ -5,6 +5,9 @@ enum TemplateBackgroundPattern: Equatable {
     case confetti
     case stars
     case sprinkles
+    case snow
+    case ornaments
+    case candyStripes
 }
 
 struct TemplateStyleDefinition {
@@ -87,6 +90,40 @@ enum TemplateStyleResolver {
                 accentColor: Color(hex: "#FF6B9D"),
                 backgroundPattern: .none
             )
+        case .winterNight:
+            return TemplateStyleDefinition(
+                backgroundColors: [
+                    Color(hex: "#0B1E3A"),
+                    Color(hex: "#1E3A6B"),
+                    Color(hex: "#2C4E86")
+                ],
+                textColor: .white,
+                textPanelBackgroundColor: Color(hex: "#0B1E3A").opacity(0.85),
+                photoAreaBackgroundColor: .white,
+                borderColor: Color.white.opacity(0.25),
+                accentColor: Color(hex: "#BFE3FF"),
+                backgroundPattern: .snow
+            )
+        case .christmasPine:
+            return TemplateStyleDefinition(
+                backgroundColors: [Color(hex: "#0F3D2E"), Color(hex: "#145A40")],
+                textColor: .white,
+                textPanelBackgroundColor: Color(hex: "#0A2E22").opacity(0.7),
+                photoAreaBackgroundColor: .white,
+                borderColor: Color(hex: "#D4AF37").opacity(0.5),
+                accentColor: Color(hex: "#D4AF37"),
+                backgroundPattern: .ornaments
+            )
+        case .candyCane:
+            return TemplateStyleDefinition(
+                backgroundColors: [.white, Color(hex: "#FFF5F5")],
+                textColor: Color(hex: "#8B0000"),
+                textPanelBackgroundColor: Color.white.opacity(0.8),
+                photoAreaBackgroundColor: .white,
+                borderColor: Color(hex: "#C8102E").opacity(0.2),
+                accentColor: Color(hex: "#C8102E"),
+                backgroundPattern: .candyStripes
+            )
         }
     }
 
@@ -114,6 +151,14 @@ enum TemplateStyleResolver {
             case .sprinkles:
                 SprinklesPatternView()
                     .opacity(0.4)
+            case .snow:
+                SnowflakePatternView()
+                    .opacity(0.55)
+                SnowyHillsDecorationView()
+            case .ornaments:
+                ChristmasOrnamentPatternView()
+            case .candyStripes:
+                CandyStripePatternView()
             }
         }
     }

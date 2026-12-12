@@ -126,3 +126,124 @@ final class PhotoFilterServiceTests: XCTestCase {
         }
     }
 }
+
+final class ChristmasThemeTests: XCTestCase {
+
+    func testChristmasCasesAreAvailable() {
+        XCTAssertEqual(StripBackgroundStyle.allCases.count, 9)
+        XCTAssertEqual(PhotoFrameStyle.allCases.count, 8)
+        XCTAssertEqual(PhotoBackgroundStyle.allCases.count, 9)
+
+        XCTAssertTrue(StripBackgroundStyle.winterNight.isChristmas)
+        XCTAssertTrue(StripBackgroundStyle.christmasPine.isChristmas)
+        XCTAssertTrue(StripBackgroundStyle.candyCane.isChristmas)
+        XCTAssertFalse(StripBackgroundStyle.classicWhite.isChristmas)
+
+        XCTAssertTrue(PhotoFrameStyle.snowflakes.isChristmas)
+        XCTAssertTrue(PhotoFrameStyle.santa.isChristmas)
+        XCTAssertTrue(PhotoFrameStyle.christmasTree.isChristmas)
+        XCTAssertFalse(PhotoFrameStyle.none.isChristmas)
+
+        XCTAssertTrue(PhotoBackgroundStyle.winterWonderland.isChristmas)
+        XCTAssertTrue(PhotoBackgroundStyle.santaScene.isChristmas)
+        XCTAssertTrue(PhotoBackgroundStyle.christmasTree.isChristmas)
+        XCTAssertFalse(PhotoBackgroundStyle.rainbow.isChristmas)
+    }
+
+    func testNeutralThenChristmasOptionsAppearFirst() {
+        XCTAssertEqual(
+            Array(StripBackgroundStyle.allCases.prefix(4)),
+            [.classicWhite, .winterNight, .christmasPine, .candyCane]
+        )
+        XCTAssertEqual(
+            Array(PhotoFrameStyle.allCases.prefix(4)),
+            [.none, .snowflakes, .santa, .christmasTree]
+        )
+        XCTAssertEqual(
+            Array(PhotoBackgroundStyle.allCases.prefix(4)),
+            [.none, .winterWonderland, .santaScene, .christmasTree]
+        )
+    }
+
+    func testChristmasDisplayNamesAreAvailable() {
+        for style in StripBackgroundStyle.allCases {
+            XCTAssertFalse(style.displayName.isEmpty)
+        }
+        for style in PhotoFrameStyle.allCases {
+            XCTAssertFalse(style.displayName.isEmpty)
+        }
+        for style in PhotoBackgroundStyle.allCases {
+            XCTAssertFalse(style.displayName.isEmpty)
+        }
+    }
+
+    func testNormalizedOrientationProducesUprightImage() {
+        let format = UIGraphicsImageRendererFormat.preferred()
+        format.scale = 1
+        let source = UIGraphicsImageRenderer(
+            size: CGSize(width: 20, height: 30),
+            format: format
+        ).image { context in
+            UIColor.systemRed.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 20, height: 30))
+        }
+
+        let rotated = UIImage(cgImage: source.cgImage!, scale: 1, orientation: .right)
+        let normalized = rotated.normalizedUpOrientation()
+
+        XCTAssertEqual(normalized.imageOrientation, .up)
+        XCTAssertEqual(normalized.size.width, 30, accuracy: 0.001)
+        XCTAssertEqual(normalized.size.height, 20, accuracy: 0.001)
+
+        let downscaled = rotated.normalizedUpOrientation(maxDimension: 10)
+        XCTAssertEqual(downscaled.imageOrientation, .up)
+        XCTAssertEqual(max(downscaled.size.width, downscaled.size.height), 10, accuracy: 0.001)
+    }
+
+    func testSantaHatStampingKeepsImageDimensions() {
+        let format = UIGraphicsImageRendererFormat.preferred()
+        format.scale = 1
+        let source = UIGraphicsImageRenderer(
+            size: CGSize(width: 120, height: 160),
+            format: format
+        ).image { context in
+            UIColor.systemBlue.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 120, height: 160))
+        }
+
+        let face = DetectedFace(
+            boundingBox: CGRect(x: 35, y: 40, width: 50, height: 60),
+            roll: 0
+        )
+        let stamped = SantaHatService().stampHats(on: source, faces: [face])
+
+        XCTAssertEqual(stamped.size, source.size)
+        XCTAssertEqual(stamped.scale, source.scale)
+        XCTAssertNotEqual(stamped.pngData(), source.pngData())
+    }
+
+    func testSantaHatStampingWithoutFacesReturnsOriginal() {
+        let format = UIGraphicsImageRendererFormat.preferred()
+        format.scale = 1
+        let source = UIGraphicsImageRenderer(
+            size: CGSize(width: 60, height: 60),
+            format: format
+        ).image { context in
+            UIColor.systemGreen.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 60, height: 60))
+        }
+
+        let result = SantaHatService().stampHats(on: source, faces: [])
+
+        XCTAssertEqual(result.pngData(), source.pngData())
+    }
+
+    func testChristmasTextPresetsAreUniqueAndNonEmpty() {
+        XCTAssertEqual(ChristmasTextPreset.all.count, 3)
+        XCTAssertEqual(Set(ChristmasTextPreset.all.map(\.id)).count, 3)
+
+        for preset in ChristmasTextPreset.all {
+            XCTAssertFalse(preset.text.isEmpty)
+        }
+    }
+}
